@@ -1,7 +1,7 @@
 ---
-title: "Your main story goes here, with a headline of two lines"
+title: "Posquantic criptography"
 section: tech
-summary: "A short sample summary. Replace it with one or two sentences about your story."
+summary: "why your bank account criptography is in thread"
 image: /assets/img/placeholder.svg
 image_alt: "Placeholder image"
 ---
