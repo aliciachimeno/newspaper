@@ -1,0 +1,15 @@
+title: The Daily Draft
+author: Alicia
+description: Essays and news by Alicia
+url: "https://aliciachimeno.github.io"
+baseurl: "/newspaper"          # "/repo-name" if the site is not <user>.github.io
+permalink: /:year/:month/:title/
+sections:
+  - { slug: lifestyle, name: Lifestyle }
+  - { slug: tech,      name: Tech }
+  - { slug: economy,   name: Economy }
+  - { slug: opinion,   name: Opinion }
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: article }
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]

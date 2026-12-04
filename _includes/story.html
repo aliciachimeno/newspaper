@@ -1,0 +1,11 @@
+{% assign p = include.post %}
+<article class="story {{ include.type }}">
+  <div>
+    <h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
+    <p class="summary">{{ p.summary | default: p.excerpt | strip_html }}</p>
+    <p class="meta">{{ p.date | date: "%-d %B %Y" }}</p>
+  </div>
+  {% if p.image and include.type != "plain" %}
+  <img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | escape }}">
+  {% endif %}
+</article>

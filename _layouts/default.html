@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.summary | default: site.description | escape }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="masthead wrap">
+    <time id="today">{{ site.time | date: "%A, %-d %B %Y" }}</time>
+    <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  </header>
+  <nav class="sections wrap" aria-label="Sections">
+    {% for s in site.sections %}
+    {% assign link = '/' | append: s.slug | append: '/' %}
+    <a href="{{ link | relative_url }}"{% if page.url == link %} aria-current="page"{% endif %}>{{ s.name }}</a>
+    {% endfor %}
+  </nav>
+  <main class="wrap">{{ content }}</main>
+  <footer class="wrap">© {{ site.time | date: "%Y" }} {{ site.author }}</footer>
+  <script>
+    document.getElementById('today').textContent = new Date().toLocaleDateString('en-GB',
+      { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  </script>
+</body>
+</html>

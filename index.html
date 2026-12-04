@@ -1,0 +1,33 @@
+---
+layout: default
+---
+{% assign news = site.posts | where_exp: "p", "p.section != 'opinion'" %}
+{% assign opinion = site.posts | where: "section", "opinion" %}
+
+{% if news[0] %}{% include story.html post=news[0] type="lead" %}{% endif %}
+
+<div class="front">
+  <div class="front-main">
+    {% if news[1] %}{% include story.html post=news[1] type="second" %}{% endif %}
+    {% if news[2] %}{% include story.html post=news[2] type="plain" %}{% endif %}
+  </div>
+  <div class="front-side">
+    {% for p in news offset:3 limit:2 %}{% include story.html post=p type="plain" %}{% endfor %}
+  </div>
+</div>
+
+{% if opinion.size > 0 %}
+<section class="opinion">
+  <h2><a href="{{ '/opinion/' | relative_url }}">Opinion</a></h2>
+  <div class="opinion-row">
+    {% for p in opinion limit:8 %}
+    <a class="column" href="{{ p.url | relative_url }}">
+      <h3>{{ p.title }}</h3>
+      <span>{{ p.author | default: site.author }}</span>
+      {% assign portrait = p.portrait | default: '/assets/img/author.svg' %}
+      <img src="{{ portrait | relative_url }}" alt="">
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
