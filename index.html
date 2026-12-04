@@ -3,13 +3,16 @@ layout: default
 ---
 {% assign news = site.posts | where_exp: "p", "p.section != 'opinion'" %}
 {% assign opinion = site.posts | where: "section", "opinion" %}
+{% assign lead = news[0] %}
+{% assign second = news[1] %}
+{% assign third = news[2] %}
 
-{% if news[0] %}{% include story.html post=news[0] type="lead" %}{% endif %}
+{% if lead %}{% include story.html post=lead type="lead" %}{% endif %}
 
 <div class="front">
   <div class="front-main">
-    {% if news[1] %}{% include story.html post=news[1] type="second" %}{% endif %}
-    {% if news[2] %}{% include story.html post=news[2] type="plain" %}{% endif %}
+    {% if second %}{% include story.html post=second type="second" %}{% endif %}
+    {% if third %}{% include story.html post=third type="plain" %}{% endif %}
   </div>
   <div class="front-side">
     {% for p in news offset:3 limit:2 %}{% include story.html post=p type="plain" %}{% endfor %}
