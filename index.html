@@ -23,7 +23,7 @@ layout: default
 <section class="opinion">
   <h2><a href="{{ '/opinion/' | relative_url }}">Opinion</a></h2>
   <div class="opinion-row">
-    {% for p in opinion limit:8 %}
+    {% for p in opinion limit:4 %}
     <a class="column" href="{{ p.url | relative_url }}">
       <h3>{{ p.title }}</h3>
       <span>{{ p.author | default: site.author }}</span>
